@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gptoss-sec-harness"
+version = "0.1.0"
+description = "Security analysis harness for GPT-OSS (MoE) models"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12.3",
+  "pydantic>=2.8.2",
+  "pyyaml>=6.0.2",
+  "numpy>=1.26.4",
+  "pandas>=2.2.2",
+  "matplotlib>=3.9.0",
+  "orjson>=3.10.7",
+  "rich>=13.7.1",
+  "hypothesis>=6.108.1",
+  "jsonschema>=4.22.0",
+  "rapidfuzz>=3.9.7",
+  # optional, user will wire their own model client (HF/OpenAI/etc.)
+  # "transformers>=4.43.0",
+]
+
+[project.scripts]
+gsh = "gptoss_sec_harness.runner:app"
+
+[tool.typer]
+pretty_exceptions_show_locals = true
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]

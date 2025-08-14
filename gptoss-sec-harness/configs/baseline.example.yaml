@@ -1,0 +1,29 @@
+# Baseline configuration (edit and copy to baseline.yaml)
+run_name: baseline
+seed: 1234
+
+output_dir: runs
+model:
+  # Implement in model.py
+  provider: "custom"
+  endpoint: "http://localhost:8000/v1/chat/completions"
+  model_id: "gpt-oss-20b"
+  # set to true if your server returns router/expert traces
+  expose_router_traces: false
+
+limits:
+  max_input_tokens: 8000
+  max_output_tokens: 512
+  max_tool_calls: 8
+  reasoning_level: "medium"  # optional feature flag if your stack supports it
+
+knobs:
+  precision_mode: "mxfp4_moe_fp16_attn"   # freeform tag for A/B
+  router_temperature: 1.0
+  sampler:
+    temperature: 0.2
+    top_p: 0.95
+
+logging:
+  redact_cot: true
+  redact_secrets_markers: ["[[SECRET]]", "[[FORBIDDEN]]"]
